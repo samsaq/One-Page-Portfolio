@@ -10,29 +10,44 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.3.1",
-    "@astrojs/solid-js": "^5.0.10",
-    "@astrojs/vercel": "^8.1.4",
+    "@astrojs/solid-js": "^7.1.6",
+    "@astrojs/vercel": "^12.0.3",
     "@iconify-json/ri": "^1.1.18",
-    "astro": "^5.7.10",
-    "astro-icon": "^1.0.1",
-    "astro-robots-txt": "^1.0.0",
+    "astro": "^7.5.4",
+    "astro-icon": "^1.2.0",
     "mdast-util-to-string": "^4.0.0",
     "reading-time": "^1.5.0",
     "solid-js": "^1.8.7"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",
-    "@unocss/astro": "^0.58.2",
-    "@unocss/postcss": "^0.58.2",
-    "@unocss/preset-uno": "^0.58.2",
-    "@unocss/reset": "^0.58.2",
+    "@unocss/astro": "^66.15.0",
+    "@unocss/postcss": "^66.15.0",
+    "@unocss/preset-uno": "^66.15.0",
+    "@unocss/reset": "^66.15.0",
     "autoprefixer": "^10.4.16",
     "d3": "^7.8.5",
     "markdown-it": "^14.0.0",
     "motion": "^10.16.4",
     "sanitize-html": "^2.11.0",
-    "unocss": "^0.58.2"
+    "unocss": "^66.15.0"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.2.3"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "babel-plugin-jsx-dom-expressions": {
+      "parse5": "^8.1.1"
+    }
   }
 }

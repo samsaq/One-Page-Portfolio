@@ -1,14 +1,14 @@
 ---
 import { formatDate } from "../lib/helpers";
-import type { MarkdownLayoutProps } from "astro";
 import BasicLayout from "./BasicLayout.astro";
 
-type Props = MarkdownLayoutProps<{
-  title: string;
-  description: string;
-  pubDate: string;
-  minutesRead: string;
-}>;
+interface Props {
+  frontmatter: {
+    title?: string;
+    pubDate?: Date;
+    minutesRead: string;
+  };
+}
 
 const { frontmatter } = Astro.props;
 ---
@@ -26,7 +26,7 @@ const { frontmatter } = Astro.props;
     <div class="my-10">
       <h1 class="text-5xl font-semibold">{frontmatter.title}</h1>
       <div class="flex justify-between pt-4 text-gray-500 text-sm">
-        <p>{formatDate(new Date(frontmatter.pubDate))}</p>
+        <p>{formatDate(new Date(frontmatter.pubDate ?? 0))}</p>
         <p>{frontmatter.minutesRead}</p>
       </div>
     </div>
