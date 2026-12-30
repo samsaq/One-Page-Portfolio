@@ -1,5 +1,6 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
+import LayoutBlogPost from "../../layouts/LayoutBlogPost.astro";
 
 const { slug } = Astro.params;
 
@@ -13,11 +14,18 @@ const posts = (await getCollection("blog")).sort(
     (blogEntryA.data.pubDate?.getTime() ?? 0)
 );
 
-const entry = posts.find((entry) => entry.slug === slug);
+const entry = posts.find((entry) => entry.id === slug);
 if (entry === undefined) {
   return Astro.redirect("/404");
 }
-const { Content } = await entry.render();
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const frontmatter = {
+  title: entry.data.title,
+  pubDate: entry.data.pubDate,
+  minutesRead: remarkPluginFrontmatter.minutesRead,
+};
 ---
 
-<Content />
+<LayoutBlogPost frontmatter={frontmatter}>
+  <Content />
+</LayoutBlogPost>

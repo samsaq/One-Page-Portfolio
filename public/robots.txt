@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://samxweb.dev/sitemap-index.xml
+Sitemap: https://samxweb.dev/sitemap-0.xml
